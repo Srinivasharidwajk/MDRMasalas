@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function admin() {
+      return signedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    match /products/{productId} {
+      allow read: if resource.data.isActive == true || admin();
+      allow create, update, delete: if admin();
+    }
+    match /categories/{categoryId} {
+      allow read: if resource.data.isActive == true || admin();
+      allow write: if admin();
+    }
+    match /users/{userId} {
+      allow read: if signedIn() && (request.auth.uid == userId || admin());
+      allow create: if signedIn() && request.auth.uid == userId && request.resource.data.role == 'customer';
+      allow update: if signedIn() && request.auth.uid == userId
+        && request.resource.data.role == resource.data.role;
+      allow delete: if admin();
+    }
+    match /orders/{orderId} {
+      allow read: if admin() || (signedIn() && resource.data.userId == request.auth.uid);
+      // New orders are created only by the trusted createOrder callable.
+      allow create: if false;
+      allow update, delete: if false;
+    }
+    match /deliveryAreas/{areaId} { allow read: if true; allow write: if admin(); }
+    match /banners/{bannerId} {
+      allow read: if resource.data.isActive == true || admin();
+      allow write: if admin();
+    }
+    match /coupons/{couponId} {
+      allow read: if signedIn(); allow write: if admin();
+    }
+    match /siteSettings/{settingId} { allow read: if true; allow write: if admin(); }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
