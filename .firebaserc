@@ -1,1 +1,7 @@
-{ "projects": { "default": "mdrmasala-83860" } }
+{
+  "projects": {
+    "default": "mdrmasala-83860"
+  },
+  "targets": {},
+  "etags": {}
+}
