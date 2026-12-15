@@ -122,25 +122,40 @@ function App() {
   const saveProducts = (next: Product[]) => {
     setProducts(next);
     if (firebaseConfigured && session.role === 'admin') {
-      void writeCatalog(next, products).catch(() =>
-        setToast('Product save failed. Check admin access and Firebase rules.')
-      );
+      void writeCatalog(next, products)
+        .then(() => {
+          setToast('Saved products to Firebase');
+          window.setTimeout(() => setToast(''), 2000);
+        })
+        .catch(err =>
+          setToast(err instanceof Error ? `Product save failed: ${err.message}` : 'Product save failed. Check admin access and Firebase rules.')
+        );
     }
   };
   const saveAreas = (next: DeliveryArea[]) => {
     setAreas(next);
     if (firebaseConfigured && session.role === 'admin') {
-      void writeAreas(next, areas).catch(() =>
-        setToast('Delivery area save failed. Check admin access and Firebase rules.')
-      );
+      void writeAreas(next, areas)
+        .then(() => {
+          setToast('Saved delivery areas to Firebase');
+          window.setTimeout(() => setToast(''), 2000);
+        })
+        .catch(err =>
+          setToast(err instanceof Error ? `Delivery area save failed: ${err.message}` : 'Delivery area save failed. Check admin access and Firebase rules.')
+        );
     }
   };
   const saveSettings = (next: SiteSettings) => {
     setSettings(next);
     if (firebaseConfigured && session.role === 'admin') {
-      void writePublicSettings(next).catch(() =>
-        setToast('Settings save failed. Check admin access and Firebase rules.')
-      );
+      void writePublicSettings(next)
+        .then(() => {
+          setToast('Saved store settings to Firebase');
+          window.setTimeout(() => setToast(''), 2000);
+        })
+        .catch(err =>
+          setToast(err instanceof Error ? `Settings save failed: ${err.message}` : 'Settings save failed. Check admin access and Firebase rules.')
+        );
     }
   };
   const saveOrders = (next: StoreOrder[] | ((o: StoreOrder[]) => StoreOrder[])) => {
@@ -749,8 +764,10 @@ function AdminView({
     );
     setEditing(null);
     setDraft(null);
-    setSaved(true);
-    window.setTimeout(() => setSaved(false), 2000);
+    if (!firebaseConfigured) {
+      setSaved(true);
+      window.setTimeout(() => setSaved(false), 2000);
+    }
   };
 
   const exportCatalog = () => {
