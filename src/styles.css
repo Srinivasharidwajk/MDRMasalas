@@ -2013,6 +2013,34 @@ h3 em {
   padding: 0 12px;
   font-size: 14px;
   outline-color: #e88a3c;
+  width: 100%;
+}
+
+.password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrap input {
+  padding-right: 40px;
+}
+
+.eye-btn {
+  position: absolute;
+  right: 6px;
+  border: 0;
+  background: none;
+  color: #776c61;
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  border-radius: 6px;
+}
+
+.eye-btn:hover {
+  background: #f5ede3;
+  color: #211912;
 }
 
 .auth-form .button {
