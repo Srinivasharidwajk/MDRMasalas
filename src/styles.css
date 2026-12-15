@@ -2906,44 +2906,54 @@ h3 em {
     transform: none;
   }
   .product-info {
-    padding: 18px 16px 16px;
+    padding: 14px 16px 16px;
   }
   .product-info h3 {
-    font-size: 19px;
-    line-height: 1.28;
-    margin: 10px 0 6px;
+    font-size: 18px;
+    line-height: 1.25;
+    margin: 8px 0 10px;
     min-height: auto;
   }
   .product-info > p {
-    font-size: 13.5px;
-    line-height: 1.55;
-    margin-bottom: 14px;
+    display: none;
   }
   .product-meta {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding-top: 14px;
+    gap: 10px;
+    padding-top: 12px;
   }
   .product-meta > div:first-child {
-    display: grid;
-    gap: 2px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
   .product-meta b {
-    font-size: 18px;
+    font-size: 19px;
+    line-height: 1;
+  }
+  .product-meta small {
+    background: #f6efe6;
+    color: #6c5b4b;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
   }
   .product-actions {
     display: flex;
     align-items: center;
-    gap: 10px;
   }
-  .detail-link,
+  .detail-link {
+    display: none;
+  }
   .add-btn {
     width: auto;
     height: 38px;
-    padding: 0 15px;
-    border-radius: 9px;
+    padding: 0 18px;
+    border-radius: 999px;
+    font-size: 13px;
   }
   .steps-section {
     padding: 36px 16px 48px;
