@@ -916,92 +916,67 @@ h3 em {
   font-size: 15px;
 }
 
-/* Delivery Checker Band */
-.delivery-band {
-  margin: 0 8% 76px;
-  background: #f8eee1;
-  border-radius: 12px;
-  display: grid;
-  grid-template-columns: 56px 1fr 1.1fr;
-  align-items: center;
-  gap: 18px;
-  padding: 28px 32px;
-  position: relative;
+/* 3-Step Cooking Guide Section */
+.steps-section {
+  padding: 56px 8% 72px;
+  background: #fffdf9;
 }
 
-.delivery-icon {
-  width: 50px;
-  height: 50px;
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.step-card {
+  background: #fbf3e8;
+  border: 1px solid #eedec9;
+  border-radius: 12px;
+  padding: 24px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.step-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #bd5b18;
+}
+
+.step-icon {
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
+  background: #fffdf9;
+  color: #c36219;
   display: grid;
   place-items: center;
-  background: #fff9ef;
-  color: #c36219;
+  border: 1px solid #ecd9c2;
 }
 
-.delivery-copy h3 {
-  font: 500 26px 'Playfair Display', serif;
-  margin: 4px 0 6px;
+.step-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  font-weight: 600;
+  margin: 0;
   color: #211912;
 }
 
-.delivery-copy p {
+.step-card p {
   margin: 0;
   font-size: 14px;
-  color: #6c6359;
-}
-
-.pin-form {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 10px;
-}
-
-.pin-form label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0 12px;
-  background: #fff;
-  border: 1px solid #e6d9c9;
-  border-radius: 8px;
-  height: 44px;
-  color: #997d63;
-}
-
-.pin-form input {
-  min-width: 0;
-  width: 100%;
-  border: 0;
-  outline: 0;
-  background: none;
-  font-size: 14px;
-  color: #211912;
-}
-
-.pin-form > button {
-  background: #211912;
-  color: #fff;
-  border: 0;
-  border-radius: 8px;
-  padding: 0 16px;
-  height: 44px;
-  font-size: 13px;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  white-space: nowrap;
-}
-
-.pin-form > button:hover {
-  background: #c85d0a;
-}
-
-.delivery-msg {
-  grid-column: 1 / -1;
-  color: #6b5642;
-  font-size: 13px;
+  line-height: 1.65;
+  color: #645a50;
 }
 
 /* Story Section */
@@ -2476,6 +2451,13 @@ h3 em {
 
 .admin-placeholder .delivery-icon {
   margin: auto;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #fff9ef;
+  color: #c36219;
 }
 
 .admin-placeholder p {
@@ -2661,13 +2643,9 @@ h3 em {
   .product-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .delivery-band {
-    margin-left: 5%;
-    margin-right: 5%;
-    grid-template-columns: 48px 1fr;
-  }
-  .pin-form {
-    grid-column: 1 / -1;
+  .steps-section {
+    padding-left: 5%;
+    padding-right: 5%;
   }
   .story-section {
     padding: 50px 7%;
@@ -2838,21 +2816,15 @@ h3 em {
   .product-actions {
     justify-content: space-between;
   }
-  .delivery-band {
-    margin: 0 16px 48px;
-    padding: 22px 18px;
-    grid-template-columns: 42px 1fr;
-    gap: 12px;
+  .steps-section {
+    padding: 36px 16px 48px;
   }
-  .delivery-icon {
-    width: 40px;
-    height: 40px;
-  }
-  .delivery-copy h3 {
-    font-size: 22px;
-  }
-  .pin-form {
+  .steps-grid {
     grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .step-card {
+    padding: 20px;
   }
   .story-section {
     padding: 40px 16px 48px;

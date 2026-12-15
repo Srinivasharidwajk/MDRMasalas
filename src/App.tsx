@@ -9,8 +9,8 @@ import {
   CircleUserRound,
   Clock3,
   Download,
+  Flame,
   Leaf,
-  MapPin,
   Menu,
   Minus,
   PackageCheck,
@@ -21,6 +21,7 @@ import {
   Star,
   Truck,
   Upload,
+  UtensilsCrossed,
   X,
 } from 'lucide-react';
 import { categories, initialProducts, type Product } from './data';
@@ -84,8 +85,6 @@ function App() {
   const [query, setQuery] = useState('');
   const [drawer, setDrawer] = useState(false);
   const [mobileNav, setMobileNav] = useState(false);
-  const [pincode, setPincode] = useState('');
-  const [deliveryMessage, setDeliveryMessage] = useState('');
   const [toast, setToast] = useState('');
   const location = useLocation();
   const count = Object.values(cart).reduce((a, b) => a + b, 0);
@@ -205,16 +204,6 @@ function App() {
       if (next[id] <= 0) delete next[id];
       return next;
     });
-  const checkDelivery = () => {
-    const found = areas.find(a => a.pincode === pincode && a.isServiceable);
-    setDeliveryMessage(
-      !/^\d{6}$/.test(pincode)
-        ? 'Enter a valid 6-digit pincode to check delivery.'
-        : found
-          ? `Yes, MDR delivers to ${found.area}, ${found.city}. ${found.estimatedDeliveryTime}.`
-          : 'MDR delivery is not configured for this pincode yet.'
-    );
-  };
   const home = location.pathname === '/';
 
   return (
@@ -231,8 +220,8 @@ function App() {
         <nav>
           <Link className={home ? 'nav-active' : ''} to="/">Home</Link>
           <a href="/#products">Shop</a>
+          <a href="/#how-to-cook">How to cook</a>
           <a href="/#story">Our story</a>
-          <a href="/#delivery">Delivery</a>
         </nav>
         <div className="head-actions">
           <label className="searchbox">
@@ -257,8 +246,8 @@ function App() {
         <div className="mobile-nav-panel">
           <Link to="/" onClick={() => setMobileNav(false)}>Home</Link>
           <a href="/#products" onClick={() => setMobileNav(false)}>Shop</a>
+          <a href="/#how-to-cook" onClick={() => setMobileNav(false)}>How to cook</a>
           <a href="/#story" onClick={() => setMobileNav(false)}>Our story</a>
-          <a href="/#delivery" onClick={() => setMobileNav(false)}>Delivery</a>
           <Link to="/account" onClick={() => setMobileNav(false)}>Account</Link>
           <Link to="/orders" onClick={() => setMobileNav(false)}>My orders</Link>
         </div>
@@ -469,28 +458,39 @@ function App() {
                 </div>
               </section>
 
-              <section className="delivery-band" id="delivery">
-                <div className="delivery-icon"><MapPin size={22} /></div>
-                <div className="delivery-copy">
-                  <span className="eyebrow">GOOD FOOD, ON ITS WAY</span>
-                  <h3>We’ll bring the flavour <em>to you.</em></h3>
-                  <p>Check whether MDR home delivery is available in your area.</p>
+              <section className="steps-section" id="how-to-cook">
+                <div className="section-head">
+                  <div>
+                    <span className="eyebrow"><span className="eyebrow-line" /> SIMPLE HOME COOKING</span>
+                    <h2>Authentic taste in <em>3 easy steps.</em></h2>
+                    <p>No grinding whole spices or guessing measurements—just open, cook, and serve.</p>
+                  </div>
                 </div>
-                <div className="pin-form">
-                  <label>
-                    <MapPin size={16} />
-                    <input
-                      inputMode="numeric"
-                      maxLength={6}
-                      value={pincode}
-                      onChange={e => setPincode(e.target.value.replace(/\D/g, ''))}
-                      placeholder="Enter your 6-digit pincode"
-                    />
-                  </label>
-                  <button type="button" onClick={checkDelivery}>
-                    Check availability <ArrowRight size={15} />
-                  </button>
-                  {deliveryMessage && <small className="delivery-msg">{deliveryMessage}</small>}
+                <div className="steps-grid">
+                  <article className="step-card">
+                    <div className="step-top">
+                      <span className="step-num">01</span>
+                      <span className="step-icon"><UtensilsCrossed size={18} /></span>
+                    </div>
+                    <h3>Choose &amp; prep</h3>
+                    <p>Pick your favourite MDR blend and prep fresh chicken, mutton, prawns, fish, or paneer.</p>
+                  </article>
+                  <article className="step-card">
+                    <div className="step-top">
+                      <span className="step-num">02</span>
+                      <span className="step-icon"><ChefHat size={18} /></span>
+                    </div>
+                    <h3>Add MDR masala</h3>
+                    <p>Mix our balanced 100 g ready-to-cook blend with curd, oil, or ginger-garlic paste—no extra spices needed.</p>
+                  </article>
+                  <article className="step-card">
+                    <div className="step-top">
+                      <span className="step-num">03</span>
+                      <span className="step-icon"><Flame size={18} /></span>
+                    </div>
+                    <h3>Cook &amp; serve hot</h3>
+                    <p>Simmer, roast, or grill to perfection and bring rich, homestyle Indian flavour to your table.</p>
+                  </article>
                 </div>
               </section>
 
@@ -542,8 +542,8 @@ function App() {
           <div>
             <b>Explore</b>
             <a href="/#products">Our collection</a>
+            <a href="/#how-to-cook">How to cook</a>
             <a href="/#story">Our story</a>
-            <a href="/#delivery">Delivery areas</a>
           </div>
           <div>
             <b>Need a hand?</b>
