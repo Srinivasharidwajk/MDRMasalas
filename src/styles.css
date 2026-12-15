@@ -2906,27 +2906,30 @@ h3 em {
     transform: none;
   }
   .product-info {
-    padding: 14px 16px 16px;
+    padding: 16px;
   }
   .product-info h3 {
     font-size: 18px;
-    line-height: 1.25;
-    margin: 8px 0 10px;
+    line-height: 1.28;
+    margin: 10px 0 6px;
     min-height: auto;
   }
   .product-info > p {
-    display: none;
+    display: -webkit-box;
+    font-size: 13px;
+    line-height: 1.55;
+    margin-bottom: 14px;
   }
   .product-meta {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
     padding-top: 12px;
   }
   .product-meta > div:first-child {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 8px;
   }
   .product-meta b {
@@ -2936,24 +2939,25 @@ h3 em {
   .product-meta small {
     background: #f6efe6;
     color: #6c5b4b;
-    padding: 3px 8px;
+    padding: 4px 10px;
     border-radius: 999px;
     font-size: 11px;
     font-weight: 600;
   }
   .product-actions {
-    display: flex;
-    align-items: center;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
   }
-  .detail-link {
-    display: none;
-  }
+  .detail-link,
   .add-btn {
-    width: auto;
+    display: inline-flex;
+    width: 100%;
     height: 38px;
-    padding: 0 18px;
+    padding: 0 12px;
     border-radius: 999px;
     font-size: 13px;
+    justify-content: center;
   }
   .steps-section {
     padding: 36px 16px 48px;

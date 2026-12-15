@@ -668,7 +668,7 @@ function ProductCard({
             <small>{product.weight || 'Pack weight'}</small>
           </div>
           <div className="product-actions">
-            <Link className="detail-link" to={`/products/${product.id}`}>View</Link>
+            <Link className="detail-link" to={`/products/${product.id}`}>View details</Link>
             <button
               type="button"
               className="add-btn"
