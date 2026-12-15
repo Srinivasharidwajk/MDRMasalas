@@ -1030,7 +1030,7 @@ function AdminView({
               <button className="button button-dark">Add service area</button>
             </form>
             {areas.length === 0 ? (
-              <p className="muted">No delivery pincodes have been configured. Orders are unavailable until an area is added.</p>
+              <p className="muted">All 6-digit pincodes are accepted by default. Add specific pincodes above only if you want custom delivery charges or minimum order rules.</p>
             ) : (
               areas.map(a => (
                 <div className="area-row" key={a.id}>

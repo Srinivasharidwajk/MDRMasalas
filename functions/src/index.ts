@@ -17,8 +17,8 @@ export const createOrder=onCall({region:'asia-south1',enforceAppCheck:true},asyn
  const orderRef=db.collection('orders').doc();
  const result=await db.runTransaction(async tx=>{
   const areaQuery=db.collection('deliveryAreas').where('pincode','==',a.pincode).where('isServiceable','==',true).limit(1);
-  const areaSnap=await tx.get(areaQuery);if(areaSnap.empty)throw new HttpsError('failed-precondition','This pincode is not serviceable.');
-  const area=areaSnap.docs[0].data();
+  const areaSnap=await tx.get(areaQuery);
+  const area=areaSnap.empty?{city:a.state||'',minimumOrderValue:0,deliveryCharge:0,freeDeliveryThreshold:null}:areaSnap.docs[0].data();
   const publicSettings=await tx.get(db.collection('siteSettings').doc('public'));
   if(publicSettings.data()?.cashOnDeliveryEnabled!==true)throw new HttpsError('failed-precondition','Cash on Delivery is not enabled by MDR yet.');
   const quantities=new Map<string,number>();for(const item of input.items){if(!item.productId||!Number.isInteger(item.qty)||item.qty<1)throw new HttpsError('invalid-argument','Invalid product quantity.');const qty=(quantities.get(item.productId)||0)+item.qty;if(qty>50)throw new HttpsError('invalid-argument','Maximum quantity per product is 50.');quantities.set(item.productId,qty);}
