@@ -439,7 +439,7 @@ h3 em {
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 410px;
+  gap: 10px;
 }
 
 .hero-image {
@@ -484,9 +484,9 @@ h3 em {
 }
 
 .visual-caption {
-  position: absolute;
-  right: 0;
-  bottom: 10px;
+  position: static;
+  width: min(100%, 520px);
+  text-align: right;
   font-family: 'Playfair Display', serif;
   font-style: italic;
   color: #7a6753;
@@ -2769,21 +2769,32 @@ h3 em {
     margin-top: 24px;
   }
   .hero-visual {
-    min-height: 280px;
-    margin-top: 20px;
+    min-height: auto;
+    margin-top: 22px;
+    gap: 10px;
   }
   .hero-image {
-    max-height: 290px;
+    width: 100%;
+    max-width: 340px;
+    max-height: none;
   }
   .hero-stamp {
     left: 0;
-    top: 8px;
-    transform: scale(0.76) rotate(-13deg);
+    top: -4px;
+    width: 60px;
+    height: 60px;
+    transform: rotate(-13deg);
+  }
+  .hero-stamp span {
+    font-size: 6px;
+  }
+  .hero-stamp b {
+    font-size: 12px;
   }
   .visual-caption {
-    right: 0;
-    bottom: 2px;
-    font-size: 11px;
+    width: 100%;
+    text-align: center;
+    font-size: 12px;
   }
   .hero-bottom {
     left: 20px;
@@ -2800,6 +2811,7 @@ h3 em {
   }
   .benefits > div {
     justify-content: flex-start;
+    align-items: flex-start;
     border: 0;
     padding-right: 0;
   }
@@ -2809,6 +2821,7 @@ h3 em {
   }
   .benefits b {
     font-size: 13px;
+    line-height: 1.25;
   }
   .benefits small {
     font-size: 11px;
