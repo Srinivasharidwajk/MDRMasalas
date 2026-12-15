@@ -2662,8 +2662,15 @@ h3 em {
     padding: 46px 6% 64px;
   }
   .benefits {
-    padding-left: 4%;
-    padding-right: 4%;
+    padding-left: 5%;
+    padding-right: 5%;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .benefits > div {
+    justify-content: flex-start;
+    border-right: 0;
+    padding-right: 0;
   }
   .shop-section {
     padding-left: 5%;
@@ -2805,19 +2812,28 @@ h3 em {
     display: none;
   }
   .benefits {
-    grid-template-columns: 1fr 1fr;
-    padding: 20px 16px;
-    gap: 16px 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 18px 16px;
+    gap: 10px;
   }
-  .benefits > div {
+  .benefits > div,
+  .benefits > div:last-child {
+    flex-direction: column;
     justify-content: flex-start;
-    align-items: flex-start;
-    border: 0;
-    padding-right: 0;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    padding: 14px 10px;
+    background: #fff9f2;
+    border: 1px solid #f0e4d6;
+    border-radius: 10px;
   }
   .benefit-icon {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
+  }
+  .benefits p {
+    justify-items: center;
   }
   .benefits b {
     font-size: 13px;
@@ -2825,6 +2841,7 @@ h3 em {
   }
   .benefits small {
     font-size: 11px;
+    line-height: 1.35;
   }
   .shop-section {
     padding: 48px 16px;
