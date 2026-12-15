@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { ChefHat } from 'lucide-react';
 import type { Product } from './data';
+import mdrLogoImg from './assets/mdr-logo.png';
 
 type ProductVisualProps = {
   product: Product;
@@ -29,7 +29,7 @@ export function ProductVisual({ product, showTag = false }: ProductVisualProps) 
         />
       ) : (
         <div className="pack-placeholder">
-          <span className="pack-top"><ChefHat size={17} /> MDR</span>
+          <img className="pack-logo-img" src={mdrLogoImg} alt="MDR Spices & Masalas" />
           <span className="pack-decoration">✺ · ✺</span>
           <strong>{product.name.replace(' Masala', '').replace(' Kebab', '')}</strong>
           <small>AUTHENTIC BLEND</small>

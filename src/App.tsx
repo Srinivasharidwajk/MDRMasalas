@@ -44,6 +44,7 @@ import { uploadProductImage } from './services/storageService';
 import { ProductVisual } from './ProductVisual';
 import heroMasalasImg from './assets/hero-masalas.png';
 import storyMasalasImg from './assets/story-masalas.png';
+import mdrLogoImg from './assets/mdr-logo.png';
 
 type Cart = Record<string, number>;
 const money = (price: number | null) =>
@@ -214,8 +215,7 @@ function App() {
       </div>
       <header className="header">
         <Link to="/" className="brand">
-          <span className="brand-mark"><ChefHat size={23} /></span>
-          <span><b>MDR</b><small>AUTHENTIC FLAVOURS</small></span>
+          <img className="brand-logo" src={mdrLogoImg} alt="MDR Spices & Masalas" />
         </Link>
         <nav>
           <Link className={home ? 'nav-active' : ''} to="/">Home</Link>
@@ -534,8 +534,7 @@ function App() {
         <div className="footer-top">
           <div className="footer-brand">
             <Link to="/" className="brand">
-              <span className="brand-mark"><ChefHat size={23} /></span>
-              <span><b>MDR</b><small>AUTHENTIC FLAVOURS</small></span>
+              <img className="brand-logo footer-logo" src={mdrLogoImg} alt="MDR Spices & Masalas" />
             </Link>
             <p>Bringing the joy of authentic Indian cooking to your everyday table.</p>
           </div>
@@ -800,8 +799,8 @@ function AdminView({
     <main className="admin-page">
       <aside className="admin-sidebar">
         <Link to="/" className="brand">
-          <span className="brand-mark"><ChefHat /></span>
-          <span><b>MDR</b><small>ADMIN STUDIO</small></span>
+          <img className="brand-logo admin-logo" src={mdrLogoImg} alt="MDR Spices & Masalas" />
+          <span><small>ADMIN STUDIO</small></span>
         </Link>
         <div className="admin-profile">
           <span className="admin-avatar">M</span>

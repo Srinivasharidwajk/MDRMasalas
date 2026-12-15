@@ -94,6 +94,35 @@ a {
   color: var(--black);
 }
 
+.brand-logo {
+  height: 54px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.footer-logo {
+  height: 64px;
+}
+
+.admin-logo {
+  height: 44px;
+}
+
+.auth-logo {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.pack-logo-img {
+  width: 62px;
+  height: auto;
+  object-fit: contain;
+  z-index: 1;
+}
+
 .brand-mark {
   width: 40px;
   height: 40px;
@@ -2687,6 +2716,12 @@ h3 em {
   .brand-mark {
     width: 34px;
     height: 34px;
+  }
+  .brand-logo {
+    height: 44px;
+  }
+  .footer-logo {
+    height: 54px;
   }
   .brand b {
     font-size: 22px;
