@@ -2870,53 +2870,56 @@ h3 em {
     margin: 22px 0 18px;
   }
   .product-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .product-card {
+    max-width: 420px;
+    width: 100%;
+    margin: 0 auto;
   }
   .product-image {
     padding: 0;
   }
   .featured-pill {
-    left: 8px;
-    top: 8px;
-    font-size: 10px;
-    padding: 3px 8px;
+    left: 10px;
+    top: 10px;
+    font-size: 11px;
+    padding: 4px 10px;
   }
   .pack-placeholder {
-    transform: scale(0.76) rotate(-2deg);
+    transform: none;
   }
   .product-info {
-    padding: 12px;
+    padding: 16px;
   }
   .product-info h3 {
-    font-size: 15px;
-    min-height: 2.6em;
+    font-size: 18px;
+    min-height: auto;
   }
   .product-info > p {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .product-meta {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
-    padding-top: 10px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 12px;
   }
   .product-meta > div:first-child {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 6px;
+    display: grid;
+    gap: 2px;
   }
   .product-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    align-items: center;
     gap: 8px;
   }
   .detail-link,
   .add-btn {
-    width: 100%;
-    justify-content: center;
-    padding: 0 8px;
+    width: auto;
+    padding: 0 14px;
   }
   .steps-section {
     padding: 36px 16px 48px;
